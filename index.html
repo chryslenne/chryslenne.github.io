@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chryslenne games</title>
+<meta name="description" content="Games by chryslenne, made in Unity and Godot: a beach defence shooter, a formation strategy game and a space mining game.">
+<meta property="og:title" content="chryslenne games">
+<meta property="og:description" content="Games made in Unity and Godot.">
+<meta property="og:image" content="https://chryslenne.github.io/img/beach-hero.jpg">
+<meta property="og:url" content="https://chryslenne.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3322b'/%3E%3Cpath d='M7 25 25 7M7 7l18 18M16 4v24' stroke='%23f3ede2' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="name" href="#top" id="top">chryslenne</a>
+    <span>
+      <a href="#games">Games</a>
+      <a href="#small">Smaller things</a>
+      <a href="https://github.com/chryslenne">GitHub</a>
+    </span>
+  </nav>
+  <div class="intro">
+    <h1>I make games in Unity and Godot</h1>
+    <p>Zombies on a beach, soldiers in formation, and space rocks.</p>
+  </div>
+</header>
+
+<main>
+<section class="band sand" id="games">
+  <div class="wrap">
+    <div class="head">
+      <h2>They Will Come</h2>
+      <p class="facts">Unity prototype, moving to Godot · 2026 · Source private</p>
+    </div>
+    <div class="cols">
+      <p class="lead">One gun, one beach, and landing craft full of the dead. A beach defence shooter made out of nostalgia for Beach Head.</p>
+      <ul>
+        <li>Five waves and five zombie types</li>
+        <li>Helmets stop the first headshot, so aim twice</li>
+        <li>The wire holds them back until it breaks</li>
+        <li>Planned: a night beach with a searchlight and radar</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <figure><img src="img/beach-wire.jpg" width="1280" height="720" loading="lazy" alt="A group of helmeted zombies pressing against the barbed wire in front of the machine gun"><figcaption>At the wire</figcaption></figure>
+      <figure><img src="img/beach-wave5.jpg" width="1280" height="720" loading="lazy" alt="Landing craft and zombies on a foggy beach during wave five, while the gun reloads"><figcaption>Wave five, reloading</figcaption></figure>
+      <figure><img src="img/beach-overrun.jpg" width="1280" height="720" loading="lazy" alt="Red game over screen reading Overrun, with zombies at the gun"><figcaption>Overrun</figcaption></figure>
+    </div>
+    <p class="note">Screenshots from the Unity prototype.</p>
+  </div>
+</section>
+
+<section class="band field">
+  <div class="wrap two">
+    <div>
+      <h2>The RTS Game</h2>
+      <p class="facts">Unity · 2024 · Version 0.5.21</p>
+      <p class="lead">Ancient-style battles where the shape of your line matters, joined to a turn-based map of hexes.</p>
+      <ul>
+        <li>Formations that clash, push, lose morale and rout</li>
+        <li>Fog of war that depends on the height of the ground</li>
+        <li>Forts, watchtowers, resources and building</li>
+      </ul>
+      <p><a class="btn" href="https://github.com/chryslenne/unity-the-rts-game">Source on GitHub</a></p>
+    </div>
+    <div class="drill">
+      <div class="ground" id="ground" role="img" aria-label="Drawing of 36 soldiers standing in formation"></div>
+      <div class="picks" role="group" aria-label="Formation">
+        <button type="button" data-f="box" aria-pressed="true">Box</button>
+        <button type="button" data-f="circle" aria-pressed="false">Circle</button>
+        <button type="button" data-f="triangle" aria-pressed="false">Triangle</button>
+      </div>
+      <p class="note">A sketch of the three formation shapes, not game footage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band space">
+  <svg class="rocks" viewBox="0 0 700 460" aria-hidden="true">
+    <path fill="#8d7f86" d="M250 70 380 40l120 50 70 110-30 130-120 80-140-20-90-100-10-130z"/>
+    <path fill="#5d5262" d="m570 200-30 130-120 80-140-20-60-66 150 10 110-70 60-120z"/>
+    <path fill="#b3a29d" d="M250 70 380 40l60 25-110 40-90 90-60 20 10-55z"/>
+    <ellipse cx="350" cy="190" rx="46" ry="34" fill="#6d616c"/><ellipse cx="356" cy="197" rx="38" ry="26" fill="#837580"/>
+    <ellipse cx="455" cy="150" rx="22" ry="16" fill="#6d616c"/><ellipse cx="300" cy="295" rx="26" ry="17" fill="#6d616c"/>
+    <path fill="#e2a86b" d="m410 250 20-14 18 14-8 22-24 2zM455 285l12-8 12 10-6 13-14 0z"/>
+    <path fill="#75697a" d="m90 330 44-14 32 26-8 40-42 12-34-26z"/><path fill="#4e4556" d="m166 342-8 40-42 12-20-15 44-10z"/>
+    <path fill="#75697a" d="m610 60 30-8 20 20-10 26-32 2-16-20z"/>
+  </svg>
+  <div class="wrap">
+    <h2>Roidfinery</h2>
+    <p class="facts">Godot · 2026 · Source private · Early</p>
+    <p class="lead">Blast asteroids and mine what falls out. A passion project, planned as multiplayer for my friends and me.</p>
+    <p>So far you can fly a suit freely in every direction, roll included, among the first test asteroids.</p>
+    <p class="note">Illustration, not game footage.</p>
+  </div>
+</section>
+
+<section class="band sand" id="small">
+  <div class="wrap">
+    <h2>Smaller things</h2>
+    <div class="list">
+      <a href="https://github.com/chryslenne/cloud-app-terraria-quiz"><b>Guess the Ingredient</b><span>A small Terraria quiz for the browser, made to practise cloud hosting.</span></a>
+      <a href="https://github.com/chryslenne/photoshop-scripts"><b>Layers to Spritesheet</b><span>A Photoshop script that turns layers into a spritesheet.</span></a>
+      <a href="https://github.com/chryslenne/nodejs-friendbot"><b>Friendbot</b><span>A Discord bot for our group, just getting started.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap"><p>None of the games has a public build yet. New work shows up on <a href="https://github.com/chryslenne">GitHub</a>.</p></div>
+</footer>
+
+<script src="formation.js"></script>
+</body>
+</html>

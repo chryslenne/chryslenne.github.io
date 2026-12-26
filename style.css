@@ -74,6 +74,7 @@ footer{background:var(--ink);color:var(--pale)}
 footer.band{padding-block:34px}
 footer p{margin:0}
 
+@media(min-width:761px){.space:not(.jam) p{max-width:min(30em,46%)}}
 @media(max-width:760px){
   .hero{min-height:660px;background:linear-gradient(#7c8583 240px,#7c858300 350px),url(img/beach-hero.jpg) 50% 100%/auto 430px no-repeat var(--fog)}
   .cols,.two,.list,.pair,.old li{grid-template-columns:minmax(0,1fr)}

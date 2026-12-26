@@ -1,60 +1,45 @@
-// Puts the card nearest the middle of the window in focus. Without this script every card is simply shown.
+// Shows which part of the page you are in, and darkens the other cards a little.
+// Without this script every card is simply shown.
 {
   const root = document.documentElement, bar = document.querySelector('.top');
-  const cards = [...document.querySelectorAll('.card')], hero = document.querySelector('.hero');
-  const stops = hero ? [hero, ...cards] : cards;
-  const spots = document.createElement('div');
-  spots.className = 'spots';
-  spots.setAttribute('role', 'navigation');
-  spots.setAttribute('aria-label', 'Sections');
-  const links = stops.map(s => {
-    const a = document.createElement('a'), label = document.createElement('span');
-    label.textContent = s.dataset.spot;
-    a.href = '#' + s.id;
-    a.append(label);
-    spots.append(a);
-    return a;
-  });
-  if (stops.length > 1) document.body.append(spots);
+  const cards = [...document.querySelectorAll('.card')], n = cards.length;
+  const where = document.createElement('div'), label = document.createElement('b'), title = document.createElement('span'), next = document.createElement('button');
+  where.className = 'where';
+  next.type = 'button';
+  where.append(label, title, next);
+  if (n > 1) bar.querySelector('.name').after(where);
 
-  // Short cards go to the middle of the window, tall ones start under the menu.
-  const go = s => s.scrollIntoView({ block: s === hero || s.classList.contains('tall') ? 'start' : 'center' });
-  spots.addEventListener('click', e => {
-    const i = links.indexOf(e.target.closest('a'));
-    if (i < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    history.replaceState(null, '', links[i].hash);
-    go(stops[i]);
-  });
-
-  let current = -1, queued = false;
+  let places = [], barHeight = 0, current = -2, queued = false;
+  // Positions are measured once and kept, so scrolling itself never has to measure the page.
+  const measure = () => {
+    barHeight = bar.offsetHeight;
+    root.style.setProperty('--bar', barHeight + 'px');
+    places = cards.map(c => { const r = c.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; });
+    update();
+  };
   const update = () => {
     queued = false;
-    const top = bar.offsetHeight, middle = (top + innerHeight) / 2;
-    const away = s => { const r = s.getBoundingClientRect(); return r.top > middle ? r.top - middle : Math.max(0, middle - r.bottom); };
-    let best = stops.reduce((b, s, i) => away(s) < away(stops[b]) ? i : b, 0);
-    if (scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2) best = stops.length - 1;
-    document.body.classList.toggle('deep', !hero || scrollY > innerHeight * .35);
+    const middle = scrollY + (barHeight + innerHeight) / 2;
+    const away = ([a, b]) => Math.max(a - middle, middle - b, 0);
+    let best = 0;
+    places.forEach((p, i) => { if (away(p) < away(places[best])) best = i; });
+    if (scrollY < 40 && places[0][0] > middle) best = -1; // still at the title picture
     if (best === current) return;
     current = best;
-    stops.forEach((s, i) => {
-      s.classList.toggle('on', i === best);
-      if (i === best) { s.classList.add('seen'); links[i].setAttribute('aria-current', 'true'); } else links[i].removeAttribute('aria-current');
-    });
+    cards.forEach((c, i) => c.classList.toggle('on', i === best));
+    document.body.classList.toggle('deep', best >= 0);
+    label.textContent = best < 0 ? `${n} parts` : `${best + 1} of ${n}`;
+    title.textContent = best < 0 ? '' : cards[best].dataset.spot;
+    next.textContent = best < 0 ? 'Start' : best < n - 1 ? 'Next' : 'Back to top';
   };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  const measure = () => {
-    root.style.setProperty('--bar', bar.offsetHeight + 'px');
-    cards.forEach(c => c.classList.toggle('tall', c.offsetHeight > innerHeight - bar.offsetHeight - 24));
-    queue();
+  const go = i => {
+    const [a, b] = places[i], room = innerHeight - barHeight;
+    scrollTo({ top: b - a > room - 24 ? a - barHeight - 12 : (a + b) / 2 - barHeight - room / 2, behavior: 'instant' });
   };
+  next.addEventListener('click', () => current < n - 1 ? go(current + 1) : scrollTo({ top: 0, behavior: 'instant' }));
   root.classList.add('js');
-  addEventListener('scroll', queue, { passive: true });
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', measure);
-  const sizes = new ResizeObserver(measure);
-  cards.forEach(c => sizes.observe(c));
+  new ResizeObserver(measure).observe(document.body);
   measure();
-  update();
-  const linked = stops.find(s => '#' + s.id === location.hash);
-  if (linked) addEventListener('load', () => go(linked));
 }

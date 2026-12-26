@@ -155,13 +155,18 @@ class Handler(SimpleHTTPRequestHandler):
                 self.reply({"error": str(e)}, status=500)
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 drops files when a page asks for many at once
+    daemon_threads = True
+
+
 def main():
     ap = argparse.ArgumentParser(description="Review the site with shapes and comments")
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--notes", type=Path, default=ROOT / "review-notes" / "notes.json")
     ap.add_argument("--no-open", action="store_true", help="do not open the browser")
     a = ap.parse_args()
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), partial(Handler, store=Store(a.notes)))
+    server = Server(("127.0.0.1", a.port), partial(Handler, store=Store(a.notes)))
     url = f"http://127.0.0.1:{a.port}/"
     print(f"Review mode: {url}\nNotes: {a.notes}\nCtrl+C to stop", flush=True)
     if not a.no_open:

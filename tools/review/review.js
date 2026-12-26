@@ -235,4 +235,21 @@
   setTool('browse'); setColor(color); list();
   api('GET', '');
   setInterval(() => { if (!document.hidden && !start && !editing) api('GET', ''); }, 3000);
+
+  // ---- reload when the page, its styles or its scripts change on disk
+  const parts = [location.pathname, ...[...document.querySelectorAll('link[rel=stylesheet],script[src]')].map(e => e.href || e.src)
+    .filter(u => u.startsWith(location.origin) && !u.includes('/__review/'))];
+  const snapshot = async () => {
+    const all = await Promise.all(parts.map(async u => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.text(); }));
+    return all.join('\n');
+  };
+  let loaded = null;
+  setInterval(async () => {
+    if (document.hidden) return;
+    try {
+      const now = await snapshot();
+      if (loaded === null) loaded = now;
+      else if (now !== loaded && !start && !editing) location.reload();
+    } catch {} // the server is stopped or a file is being saved: try again next time
+  }, 2000);
 }

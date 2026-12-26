@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>chryslenne games</title>
-<meta name="description" content="Games by chryslenne, made in Unity and Godot: a beach defence shooter, a formation strategy game and a space mining game. Also Claude Relay, a tool for Claude Code.">
-<meta property="og:title" content="chryslenne games">
-<meta property="og:description" content="Games made in Unity and Godot.">
+<title>They Will Come</title>
+<meta name="description" content="They Will Come is a beach defence shooter by chryslenne. One gun, one beach, and landing craft full of the dead.">
+<meta property="og:title" content="They Will Come">
+<meta property="og:description" content="They Will Come is a beach defence shooter by chryslenne. One gun, one beach, and landing craft full of the dead.">
 <meta property="og:image" content="https://chryslenne.github.io/img/beach-hero.jpg">
 <meta property="og:url" content="https://chryslenne.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3322b'/%3E%3Cpath d='M7 25 25 7M7 7l18 18M16 4v24' stroke='%23f3ede2' stroke-width='4'/%3E%3C/svg%3E">
@@ -19,34 +19,33 @@
 
 <header class="hero">
   <nav aria-label="Main">
-    <a class="name" href="#top" id="top">chryslenne</a>
+    <a class="name" href="./">chryslenne</a>
     <span>
-      <a href="#games">Games</a>
-      <a href="#relay">Claude Relay</a>
+      <a href="./" aria-current="page">They Will Come</a>
+      <a href="relay.html">Claude Relay</a>
       <a href="earlier.html">Earlier work</a>
       <a href="https://github.com/chryslenne">GitHub</a>
     </span>
   </nav>
   <div class="intro">
-    <h1>I make games in Unity and Godot</h1>
-    <p>Zombies on a beach, soldiers in formation, and space rocks.</p>
+    <h1>They Will Come</h1>
+    <p>One gun, one beach, and landing craft full of the dead.</p>
   </div>
 </header>
 
 <main>
-<section class="band sand" id="games">
+<section class="band sand">
   <div class="wrap">
-    <div class="head">
-      <h2>They Will Come</h2>
-      <p class="facts">Unity prototype, moving to Godot · 2026 · Source private</p>
-    </div>
     <div class="cols">
-      <p class="lead">One gun, one beach, and landing craft full of the dead. A beach defence shooter made out of nostalgia for Beach Head.</p>
+      <div>
+        <h2>Hold the beach</h2>
+        <p class="lead">You are alone behind a mounted machine gun. The boats come out of the fog, and your own dead walk off them. A shooter made out of nostalgia for Beach Head.</p>
+      </div>
       <ul>
-        <li>Five waves and five zombie types</li>
-        <li>Helmets stop the first headshot, so aim twice</li>
+        <li>Choose the moment to reload</li>
         <li>The wire holds them back until it breaks</li>
-        <li>Planned: a night beach with a searchlight and radar</li>
+        <li>The wire is partly repaired between waves</li>
+        <li>Survive the last wave to see dawn</li>
       </ul>
     </div>
     <div class="shots">
@@ -58,90 +57,55 @@
   </div>
 </section>
 
-<section class="band relay" id="relay">
+<section class="band dead">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <h2>Claude Relay</h2>
-        <p class="facts">C# and Avalonia · Windows and Android · 2026 · Version 1.2 · Source private</p>
-        <p class="lead">Running several Claude Code sessions at once? Claude Relay shows what each one is doing, and which one waits for you.</p>
-      </div>
-      <ul>
-        <li>One window to chat with Claude in all your projects</li>
-        <li>Allow or deny a request from the PC or the phone</li>
-        <li>The phone syncs through your own Google Drive</li>
-        <li>Full keyboard use, and never colour alone for a status</li>
-      </ul>
-    </div>
-    <div class="devices">
-      <img src="img/relay-desktop.png" width="1280" height="820" loading="lazy" alt="Claude Relay on Windows: sessions on the left, a chat in the middle and a request to allow a command">
-      <img src="img/relay-phone.png" width="400" height="760" loading="lazy" alt="The same chat on an Android phone, with Allow and Deny buttons">
-    </div>
-    <p class="note">The projects in the pictures are made up. An independent tool, not made by Anthropic.</p>
+    <h2>What walks off the boats</h2>
+    <ul class="types">
+      <li><b>Shambler</b><p>Slow. Dangerous only in numbers.</p><div class="hp"><i style="width:8.3%"></i><span>100 health</span></div><em>1.6 m/s</em></li>
+      <li><b>Runner</b><p>Drop everything and react.</p><div class="hp"><i style="width:5.0%"></i><span>60 health</span></div><em>5 m/s</em></li>
+      <li><b>Crawler</b><p>Low in the sand. Search the ground.</p><div class="hp"><i style="width:4.2%"></i><span>50 health</span></div><em>1.2 m/s</em></li>
+      <li><b>Dead soldier</b><p>The helmet stops the first headshot.</p><div class="hp"><i style="width:20.8%"></i><span>250 health</span></div><em>1.6 m/s</em></li>
+      <li><b>Brute</b><p>Give it the whole belt, or lose the wire.</p><div class="hp"><i style="width:100.0%"></i><span>1,200 health</span></div><em>2.2 m/s</em></li>
+    </ul>
+    <p class="note">One bullet does 35 damage, or 2.5 times that to the head. A belt holds 100.</p>
   </div>
 </section>
 
-<section class="band field">
-  <div class="wrap two">
-    <div>
-      <h2>The RTS Game</h2>
-      <p class="facts">Archived · Unity · 2024 · Version 0.5.21</p>
-      <p class="lead">Ancient-style battles where the shape of your line matters, joined to a turn-based map of hexes. A test project, now archived.</p>
-      <ul>
-        <li>Formations that clash, push, lose morale and rout</li>
-        <li>Fog of war that depends on the height of the ground</li>
-        <li>Forts, watchtowers, resources and building</li>
-      </ul>
-      <p><a class="btn" href="https://github.com/chryslenne/unity-the-rts-game">Source on GitHub</a></p>
-    </div>
-    <div class="drill">
-      <div class="ground" id="ground" role="img" aria-label="Drawing of 36 soldiers standing in formation"></div>
-      <div class="picks" role="group" aria-label="Formation">
-        <button type="button" data-f="box" aria-pressed="true">Box</button>
-        <button type="button" data-f="circle" aria-pressed="false">Circle</button>
-        <button type="button" data-f="triangle" aria-pressed="false">Triangle</button>
-      </div>
-      <p class="note">A sketch of the three formation shapes, not game footage.</p>
-    </div>
+<section class="band fog">
+  <div class="wrap">
+    <h2>Five waves, 92 zombies</h2>
+    <ol class="waves">
+      <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Wave 1</b><span>6 zombies</span><q>Boats in the fog. Those are our own men.</q></li>
+      <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Wave 2</b><span>12 zombies</span><q>Some of them run.</q></li>
+      <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Wave 3</b><span>18 zombies</span><q>Watch the ground.</q></li>
+      <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Wave 4</b><span>25 zombies</span><q>Helmets. The first headshot only knocks them off.</q></li>
+      <li><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>Wave 5</b><span>31 zombies</span><q>Something big is on the last boat.</q></li>
+    </ol>
   </div>
 </section>
 
-<section class="band space">
-  <svg class="rocks" viewBox="0 0 700 460" aria-hidden="true">
-    <path fill="#8d7f86" d="M250 70 380 40l120 50 70 110-30 130-120 80-140-20-90-100-10-130z"/>
-    <path fill="#5d5262" d="m570 200-30 130-120 80-140-20-60-66 150 10 110-70 60-120z"/>
-    <path fill="#b3a29d" d="M250 70 380 40l60 25-110 40-90 90-60 20 10-55z"/>
-    <ellipse cx="350" cy="190" rx="46" ry="34" fill="#6d616c"/><ellipse cx="356" cy="197" rx="38" ry="26" fill="#837580"/>
-    <ellipse cx="455" cy="150" rx="22" ry="16" fill="#6d616c"/><ellipse cx="300" cy="295" rx="26" ry="17" fill="#6d616c"/>
-    <path fill="#e2a86b" d="m410 250 20-14 18 14-8 22-24 2zM455 285l12-8 12 10-6 13-14 0z"/>
-    <path fill="#75697a" d="m90 330 44-14 32 26-8 40-42 12-34-26z"/><path fill="#4e4556" d="m166 342-8 40-42 12-20-15 44-10z"/>
-    <path fill="#75697a" d="m610 60 30-8 20 20-10 26-32 2-16-20z"/>
-  </svg>
+<section class="band sand">
   <div class="wrap">
-    <h2>Roidfinery</h2>
-    <p class="facts">Stopped early · Godot · 2026 · Source private</p>
-    <p class="lead">Blast asteroids and mine what falls out. A passion project I wanted to play with my friends.</p>
-    <p>It got as far as flying a suit freely in every direction, roll included, among the first test asteroids.</p>
-    <p class="note">Illustration, not game footage.</p>
-  </div>
-</section>
-
-<section class="band sand" id="small">
-  <div class="wrap">
-    <h2>Smaller things</h2>
-    <div class="list">
-      <a href="https://github.com/chryslenne/cloud-app-terraria-quiz"><b>Guess the Ingredient</b><span>A small Terraria quiz for the browser, made to practise cloud hosting.</span></a>
-      <a href="https://github.com/chryslenne/photoshop-scripts"><b>Layers to Spritesheet</b><span>A Photoshop script that turns layers into a spritesheet.</span></a>
-      <a href="https://github.com/chryslenne/nodejs-friendbot"><b>Friendbot</b><span>A Discord bot for our group, just getting started.</span></a>
+    <h2>Where it stands</h2>
+    <div class="stand">
+      <div><h3>Working in the Unity prototype</h3><p>The gun, the wire, the landing craft, five zombie types and all five waves.</p></div>
+      <div><h3>Now</h3><p>Moving from Unity to Godot, starting with this same beach.</p></div>
+      <div><h3>Planned</h3><p>A foggy night with a searchlight and radar, a pistol for close range, and a radio.</p></div>
     </div>
+    <p class="note">There is no public download yet. The numbers on this page can still change.</p>
   </div>
 </section>
 </main>
 
 <footer class="band">
-  <div class="wrap"><p>Want to play something now? Two finished game jam games are in <a href="earlier.html">Earlier work</a>. New work shows up on <a href="https://github.com/chryslenne">GitHub</a>.</p></div>
+  <div class="wrap">
+    <h2>Other projects</h2>
+    <div class="list">
+      <a href="relay.html"><b>Claude Relay</b><span>See which of your Claude Code sessions waits for you, on the PC and the phone.</span></a>
+      <a href="earlier.html"><b>Earlier work</b><span>Two game jam games to download, pixel art, and the projects I learned on.</span></a>
+      <a href="https://github.com/chryslenne"><b>GitHub</b><span>My public code.</span></a>
+    </div>
+  </div>
 </footer>
-
-<script src="formation.js"></script>
 </body>
 </html>
